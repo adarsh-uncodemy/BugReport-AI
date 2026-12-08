@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>QA Sandbox Demo App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182235;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.shell{max-width:1000px;margin:38px auto;padding:0 22px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{font-weight:800;font-size:18px;letter-spacing:-.4px}.tag{font-size:12px;font-weight:700;color:#9a5b13;background:#fff0dc;padding:7px 11px;border-radius:99px}.intro{margin-bottom:22px}.intro h1{font-size:30px;letter-spacing:-1px;margin:0 0 5px}.muted{color:#748197}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border:1px solid #e5eaf1;border-radius:18px;padding:22px;box-shadow:0 8px 24px #1c29400a}.card h2{font-size:17px;margin:0 0 4px}.card p{color:#77849a;font-size:13px;margin:0 0 16px}.field{display:block;width:100%;border:1px solid #dfe5ed;border-radius:9px;padding:11px 12px;margin:9px 0;font:inherit;outline:none}.field:focus{border-color:#f29b39;box-shadow:0 0 0 3px #f29b3920}button{border:0;border-radius:9px;background:#ed8a25;color:#fff;font-weight:700;padding:11px 15px;cursor:pointer}button:hover{background:#d97716}.secondary{background:#f1f4f8;color:#334155}.secondary:hover{background:#e5eaf1}.message{display:none;margin-top:12px;border-radius:9px;padding:10px 12px;font-size:13px}.error{background:#fff0f0;color:#c13d3d}.success{background:#eaf9f0;color:#247b48}.result{margin-top:12px;padding:13px;border-radius:10px;background:#f7f9fc;border:1px solid #e8edf4;display:none}.actions{display:flex;flex-wrap:wrap;gap:8px}.footer{color:#8994a6;font-size:12px;text-align:center;margin:23px 0}.full{grid-column:1/-1}@media(max-width:700px){.grid{grid-template-columns:1fr}.intro h1{font-size:25px}.shell{margin:22px auto}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><div class="brand">◈ QA Sandbox</div><div class="tag">DEMO APPLICATION</div></div>
+  <div class="intro"><h1>Test environment</h1><div class="muted">A small sample application used by BugReport AI to demonstrate real browser automation.</div></div>
+  <div class="grid">
+    <section class="card"><h2>Account sign in</h2><p>Try the demo credentials or validate an incorrect login.</p><input class="field" id="email" type="email" placeholder="Email address" value="qa@demo.com"><input class="field" id="password" type="password" placeholder="Password" value="DemoPass123!"><div class="actions"><button id="login">Sign in</button><button class="secondary" id="reset">Send password reset link</button></div><div id="login-error" class="message error">Invalid credentials. Please check your email and password.</div><div id="welcome" class="message success">Welcome back! You are signed in to the QA Sandbox.</div><div id="reset-message" class="message error">Password reset service is temporarily unavailable.</div></section>
+    <section class="card"><h2>Dashboard data</h2><p>Fetch the demo dashboard summary from its API endpoint.</p><button id="load-dashboard">Load dashboard data</button><div id="dashboard-message" class="message error">Dashboard service unavailable. Please try again later.</div></section>
+    <section class="card"><h2>Product search</h2><p>Search the sample product catalogue.</p><input class="field" id="search" placeholder="Search products"><button id="search-button">Search</button><div id="search-result" class="result"><strong>Laptop Pro</strong><div class="muted">14-inch · 16 GB RAM · Available</div></div></section>
+    <section class="card"><h2>Environment details</h2><p>Sample context collected during browser test execution.</p><div class="muted">Application: QA Sandbox<br>Release: 1.0.0-demo<br>Environment: Local browser test</div></section>
+  </div>
+  <div class="footer">This sandbox intentionally contains two service failures for bug-reporting demonstration.</div>
+</div>
+<script>
+const show=(id)=>{document.querySelectorAll('.message').forEach(el=>el.style.display='none');const target=document.getElementById(id);if(target)target.style.display='block'};
+document.getElementById('login').addEventListener('click',()=>{const email=document.getElementById('email').value;const password=document.getElementById('password').value;if(email==='qa@demo.com'&&password==='DemoPass123!'){show('welcome')}else{show('login-error')}});
+document.getElementById('load-dashboard').addEventListener('click',async()=>{show('dashboard-message');try{await fetch('/api/demo/dashboard')}catch(e){}});
+document.getElementById('reset').addEventListener('click',async()=>{show('reset-message');try{await fetch('/api/demo/reset',{method:'POST'})}catch(e){}});
+document.getElementById('search-button').addEventListener('click',()=>{const q=document.getElementById('search').value.toLowerCase();document.getElementById('search-result').style.display=q.includes('laptop')?'block':'none'});
+</script>
+</body>
+</html>

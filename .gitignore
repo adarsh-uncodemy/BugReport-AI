@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+server/storage/evidence/*
+!server/storage/evidence/.gitkeep
+server/data/db.json
+.DS_Store
+**/.env
+venv/
+.venv/
+__pycache__/
+playwright-report/
+test-results/

@@ -1,0 +1,31 @@
+{
+  "name": "bugreport-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered automated bug report generator for failed Playwright test executions",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "setup:browser": "playwright install chromium",
+    "check": "node --check server/index.js && node --check server/services/runner.js && node --check server/services/analyzer.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "playwright": "^1.49.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

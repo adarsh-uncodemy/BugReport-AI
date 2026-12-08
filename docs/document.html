@@ -1,0 +1,2553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47b20">
+<meta name="description" content="Explore BugReport AI, an AI-powered automated bug report generator. Learn Playwright automation, AI analysis, Node.js and the complete workflow.">
+<title>BugReport AI | Automated Bug Report Generator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --orange:#f47b20;
+  --orange-dark:#dc6817;
+  --orange-light:#fff1e5;
+  --orange-soft:#fff8f1;
+  --navy:#172238;
+  --navy2:#202e46;
+  --text:#283449;
+  --muted:#738096;
+  --white:#fff;
+  --bg:#fff;
+  --border:#eceef2;
+  --green:#199b68;
+  --red:#df5555;
+  --shadow:0 16px 45px rgba(31,42,62,.075);
+  --radius:18px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:#fff;
+  overflow-x:hidden;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+::selection{background:#ffe0c1;color:#8a3c08}
+
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.section{padding:100px 0}
+.section-soft{background:#fffaf5}
+.section-dark{background:var(--navy);color:#fff}
+.section-heading{max-width:690px;margin-bottom:48px}
+.section-heading.center{text-align:center;margin-left:auto;margin-right:auto}
+.section-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--orange-dark);font-size:11px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:15px
+}
+.kicker-dot{width:7px;height:7px;background:var(--orange);border-radius:50%}
+.section-heading h2{
+  font:800 clamp(30px,4vw,44px)/1.16 Manrope,sans-serif;
+  letter-spacing:-1.6px;color:var(--navy);margin-bottom:15px
+}
+.section-heading p{font-size:15px;line-height:1.85;color:var(--muted)}
+.section-dark .section-heading h2{color:white}
+.section-dark .section-heading p{color:#aeb8c8}
+
+/* NAVBAR */
+
+.navbar{
+  height:76px;position:sticky;top:0;z-index:1000;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(230,233,239,.85)
+}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-symbol{
+  width:39px;height:39px;background:var(--orange);border-radius:12px;
+  color:white;display:grid;place-items:center;
+  font:900 22px Manrope;box-shadow:0 5px 14px #f47b2040
+}
+.brand-name{font:800 19px Manrope;color:var(--navy);letter-spacing:-.8px}
+.brand-name span{color:var(--orange)}
+.brand-sub{display:block;font-size:8px;letter-spacing:2px;color:#8b95a5;font-weight:800;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:12px;color:#637087;font-weight:700;transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-cta,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:1px solid transparent;border-radius:9px;padding:12px 18px;
+  font-size:12px;font-weight:800;transition:.25s;
+}
+.nav-cta,.btn-primary{background:var(--orange);color:white;box-shadow:0 5px 15px #f47b2025}
+.nav-cta:hover,.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.btn-secondary{background:white;border-color:#e8eaf0;color:var(--navy)}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+.btn-dark{background:var(--navy);color:white}
+.btn-dark:hover{background:#293a57;transform:translateY(-2px)}
+.mobile-toggle{display:none;background:white;border:1px solid var(--border);border-radius:9px;padding:9px;color:var(--navy)}
+
+/* HERO */
+
+.hero{
+  position:relative;overflow:hidden;
+  padding:86px 0 70px;
+  background:
+    radial-gradient(circle at 88% 20%,#ffe4cd 0,transparent 28%),
+    radial-gradient(circle at 8% 90%,#fff1e5 0,transparent 27%),
+    linear-gradient(180deg,#fff 0%,#fffaf6 100%)
+}
+.hero:before{
+  content:"";position:absolute;width:380px;height:380px;border:1px solid #f47b2014;
+  border-radius:50%;right:-190px;top:130px
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:55px;align-items:center;position:relative}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 12px;
+  background:white;border:1px solid #f8dfcc;border-radius:30px;
+  color:#a75418;font-size:10px;font-weight:800;letter-spacing:.4px;margin-bottom:24px
+}
+.hero-badge i{width:7px;height:7px;background:#30b57e;border-radius:50%;box-shadow:0 0 0 4px #30b57e18}
+.hero h1{
+  font:800 clamp(42px,5vw,65px)/1.08 Manrope,sans-serif;
+  letter-spacing:-3px;color:var(--navy);margin-bottom:22px
+}
+.hero h1 span{color:var(--orange);position:relative}
+.hero-description{color:#6c788c;font-size:15px;line-height:1.9;max-width:500px;margin-bottom:26px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.hero-buttons .btn{min-height:47px}
+.hero-points{display:flex;gap:17px;flex-wrap:wrap}
+.hero-point{display:flex;align-items:center;gap:7px;font-size:10px;color:#68758a;font-weight:700}
+.hero-point svg{color:var(--green)}
+.hero-note{font-size:10px;color:#97a0ae;margin-top:20px}
+
+/* DASHBOARD MOCKUP */
+
+.preview-window{
+  background:white;border:1px solid #e9ecf1;border-radius:17px;
+  box-shadow:0 26px 75px rgba(36,44,59,.14);overflow:hidden;
+  transform:rotate(.4deg);position:relative
+}
+.preview-top{
+  height:49px;border-bottom:1px solid #edf0f4;display:flex;
+  justify-content:space-between;align-items:center;padding:0 15px
+}
+.preview-brand{font:800 12px Manrope;color:var(--navy)}
+.preview-brand span{color:var(--orange)}
+.preview-top-right{display:flex;align-items:center;gap:6px}
+.preview-status{font-size:8px;color:var(--green);background:#eaf8f1;padding:5px 8px;border-radius:6px;font-weight:800}
+.preview-avatar{width:25px;height:25px;border-radius:50%;background:#fff0e4;color:var(--orange);font-size:9px;font-weight:800;display:grid;place-items:center}
+.preview-body{display:grid;grid-template-columns:105px 1fr;min-height:340px}
+.preview-sidebar{background:var(--navy);padding:17px 10px}
+.preview-side-title{font-size:7px;letter-spacing:1px;color:#8798b0;margin-bottom:13px}
+.preview-side-item{padding:9px 7px;font-size:8px;color:#b8c4d4;border-radius:6px;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+.preview-side-item.active{background:#ffffff15;color:#fff}
+.preview-side-item b{width:6px;height:6px;background:#f4a35d;border-radius:2px}
+.preview-main{padding:20px 15px;background:#f8fafc}
+.preview-greeting{font:800 15px Manrope;color:var(--navy);margin-bottom:5px}
+.preview-sub{font-size:8px;color:#9aa4b2;margin-bottom:16px}
+.preview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+.preview-stat{background:white;border:1px solid #eff1f4;padding:11px 9px;border-radius:8px}
+.preview-stat small{font-size:7px;color:#8b96a7;display:block;margin-bottom:8px}
+.preview-stat strong{font:800 18px Manrope;color:var(--navy)}
+.preview-stat strong.danger{color:var(--red)}
+.preview-chart-panel{background:white;border:1px solid #eff1f4;border-radius:8px;padding:12px;margin-bottom:12px}
+.preview-chart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.preview-chart-top strong{font:800 9px Manrope;color:var(--navy)}
+.preview-chart-top small{font-size:7px;color:#a0aaba}
+.chart-bars{height:65px;display:flex;align-items:end;gap:9px;padding:0 10px;border-bottom:1px solid #edf0f4}
+.chart-bars span{width:9%;border-radius:4px 4px 0 0;background:#ffc18c}
+.chart-bars span:nth-child(3n){background:#f47b20}
+.preview-finding{background:white;border:1px solid #eff1f4;border-radius:8px;padding:10px}
+.preview-finding-heading{display:flex;justify-content:space-between;font:800 9px Manrope;color:var(--navy);margin-bottom:9px}
+.preview-finding-row{display:flex;align-items:center;gap:7px;padding:7px 0;border-top:1px solid #f2f3f6}
+.finding-dot{width:6px;height:6px;background:var(--red);border-radius:50%}
+.preview-finding-row span:nth-child(2){font-size:7px;color:#66748a;flex:1}
+.finding-tag{font-size:6px;font-weight:800;color:#c45454;background:#fff0f0;padding:4px 6px;border-radius:4px}
+.floating-chip{
+  position:absolute;bottom:23px;left:-34px;background:white;padding:12px 15px;
+  border:1px solid #eceef2;border-radius:11px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:10px;animation:float 4s ease-in-out infinite
+}
+.floating-chip-icon{width:30px;height:30px;background:#eaf8f1;border-radius:8px;display:grid;place-items:center;color:var(--green)}
+.floating-chip strong{display:block;font-size:10px;color:var(--navy)}
+.floating-chip small{font-size:8px;color:#96a0af}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* QUICK FACTS */
+
+.quick-facts{border-top:1px solid #f0eee9;border-bottom:1px solid #f0eee9;background:white}
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:25px 18px;display:flex;align-items:center;gap:11px;border-right:1px solid #f0eee9}
+.fact:last-child{border:0}
+.fact-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:9px;background:var(--orange-light);color:var(--orange)}
+.fact strong{display:block;font:800 16px Manrope;color:var(--navy)}
+.fact small{font-size:9px;color:#8c97a7}
+
+/* INTRO / PROBLEM */
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.problem-list{display:grid;gap:13px}
+.problem-item{display:flex;gap:12px;padding:14px;background:white;border:1px solid var(--border);border-radius:11px}
+.problem-item .item-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:8px;flex-shrink:0}
+.item-icon.bad{background:#fff0ee;color:#d55a52}
+.item-icon.good{background:#eaf8f1;color:var(--green)}
+.problem-item strong{font-size:12px;color:var(--navy);display:block;margin-bottom:4px}
+.problem-item p{font-size:10px;color:var(--muted);line-height:1.7}
+.solution-card{background:var(--navy);border-radius:20px;padding:30px;color:white;position:relative;overflow:hidden}
+.solution-card:after{content:"AI";position:absolute;right:-7px;bottom:-45px;font:900 150px Manrope;color:#ffffff07}
+.solution-icon{width:43px;height:43px;background:#f47b2024;color:#ffae70;border-radius:12px;display:grid;place-items:center;margin-bottom:19px}
+.solution-card h3{font:800 24px Manrope;margin-bottom:12px}
+.solution-card>p{font-size:12px;color:#aeb9c9;line-height:1.8;margin-bottom:23px}
+.solution-flow{display:grid;gap:9px;position:relative;z-index:1}
+.solution-flow div{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:8px;font-size:10px;font-weight:700}
+.solution-flow span{color:#ffad6e;font-weight:900}
+
+/* WORKFLOW */
+
+.workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.workflow-card{background:white;border:1px solid #eeeef1;border-radius:14px;padding:23px;position:relative;transition:.25s}
+.workflow-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f7c49c}
+.workflow-number{font:800 12px Manrope;color:#f3a168;margin-bottom:18px}
+.workflow-icon{width:43px;height:43px;background:var(--orange-light);border-radius:11px;display:grid;place-items:center;color:var(--orange);margin-bottom:17px}
+.workflow-card h3{font:800 15px Manrope;color:var(--navy);margin-bottom:9px}
+.workflow-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.workflow-card .mini-label{display:inline-block;margin-top:16px;padding:6px 8px;border-radius:5px;background:#f7f8fa;color:#778397;font-size:8px;font-weight:800}
+
+/* DEMO */
+
+.demo-shell{background:var(--navy);border-radius:19px;padding:25px;box-shadow:0 25px 65px #1722381f}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:23px}
+.demo-title{display:flex;align-items:center;gap:11px}
+.demo-title-icon{width:39px;height:39px;background:#f47b2028;color:#ffae72;display:grid;place-items:center;border-radius:11px}
+.demo-title strong{display:block;color:#fff;font:800 14px Manrope}
+.demo-title small{color:#8e9db4;font-size:9px}
+.demo-online{color:#91e2bd;background:#174b3a;padding:7px 9px;border-radius:6px;font-size:9px;font-weight:800}
+.demo-online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#57d49c;margin-right:5px}
+.demo-console{background:#111b2b;border:1px solid #354258;border-radius:12px;overflow:hidden}
+.console-header{height:38px;border-bottom:1px solid #2c384c;padding:0 13px;display:flex;align-items:center;justify-content:space-between}
+.console-dots{display:flex;gap:5px}
+.console-dots i{width:7px;height:7px;border-radius:50%;background:#eb6860}
+.console-dots i:nth-child(2){background:#eab65c}
+.console-dots i:nth-child(3){background:#4bb987}
+.console-header small{color:#8290a4;font-size:8px}
+.demo-terminal{padding:17px 19px;min-height:100px;color:#b7c6d8;font:11px/2.1 monospace}
+.terminal-muted{color:#75859c}
+.terminal-orange{color:#ffac71}
+.terminal-green{color:#6fd4a3}
+.terminal-red{color:#ff7979}
+.demo-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:19px}
+.demo-helper{font-size:9px;color:#91a0b6}
+.demo-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px;display:none}
+.demo-results.show{display:grid}
+.demo-result{
+  padding:15px;background:#fff;border:1px solid #e8edf3;
+  border-radius:9px;display:flex;align-items:center;gap:10px
+}
+.result-circle{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:12px}
+.result-circle.pass{background:#e8f8f0;color:var(--green)}
+.result-circle.fail{background:#fff0ef;color:var(--red)}
+.demo-result strong{display:block;color:var(--navy);font-size:10px}
+.demo-result small{display:block;color:#929dac;font-size:8px;margin-top:3px}
+.demo-results .demo-result button{margin-left:auto;border:0;background:none;color:var(--orange);font-size:9px;font-weight:800}
+.demo-report-detail{display:none;margin-top:15px;padding:18px;border:1px solid #ffffff22;background:#ffffff0b;border-radius:11px;color:#fff}
+.demo-report-detail.show{display:block}
+.demo-report-detail h4{font:800 14px Manrope;margin-bottom:12px}
+.demo-report-detail p{font-size:10px;line-height:1.75;color:#b3c0d1;margin-bottom:8px}
+.demo-report-detail strong{color:#ffb77e}
+
+/* ARCHITECTURE */
+
+.architecture{background:#fff;border:1px solid var(--border);border-radius:17px;padding:30px;box-shadow:var(--shadow)}
+.architecture-top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:25px}
+.architecture-top h3{font:800 17px Manrope;color:var(--navy)}
+.architecture-top p{font-size:10px;color:var(--muted);margin-top:5px}
+.architecture-top .arch-tag{padding:7px 10px;background:var(--orange-light);color:var(--orange-dark);font-size:9px;font-weight:800;border-radius:6px}
+.arch-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.arch-node{border:1px solid #eceef2;border-radius:11px;padding:17px 11px;text-align:center;position:relative;background:#fff}
+.arch-node:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translate(50%,-50%);color:var(--orange);font-size:17px;font-weight:900;z-index:2}
+.arch-node-icon{width:37px;height:37px;background:var(--orange-light);border-radius:10px;display:grid;place-items:center;color:var(--orange);margin:0 auto 11px}
+.arch-node strong{display:block;font-size:10px;color:var(--navy);margin-bottom:5px}
+.arch-node small{font-size:8px;line-height:1.5;color:#909aab}
+.architecture-note{margin-top:20px;padding:13px 15px;background:#fff8f1;border-left:3px solid var(--orange);border-radius:4px;font-size:10px;line-height:1.7;color:#86603f}
+
+/* TECH STACK */
+
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stack-card{display:flex;gap:14px;background:white;border:1px solid #eeeef2;border-radius:12px;padding:19px;transition:.2s}
+.stack-card:hover{border-color:#f5b887;transform:translateY(-3px)}
+.stack-logo{width:40px;height:40px;background:var(--orange-light);display:grid;place-items:center;border-radius:10px;color:var(--orange);flex-shrink:0}
+.stack-card h3{font:800 12px Manrope;color:var(--navy);margin-bottom:5px}
+.stack-card p{font-size:9px;color:var(--muted);line-height:1.7}
+.stack-card small{font-size:8px;color:var(--orange-dark);font-weight:800;display:block;margin-top:7px}
+
+/* CODE WALKTHROUGH */
+
+.code-layout{display:grid;grid-template-columns:255px 1fr;gap:18px;align-items:start}
+.code-sidebar{background:white;border:1px solid var(--border);border-radius:12px;padding:12px;position:sticky;top:95px}
+.code-sidebar-label{font-size:8px;letter-spacing:1.2px;color:#9aa3b0;font-weight:800;padding:8px 9px 12px}
+.code-tab{width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;padding:11px 10px;border-radius:7px;text-align:left;color:#6f7d91;font-size:10px;font-weight:700;transition:.2s}
+.code-tab:hover{background:#fff7ef;color:var(--orange)}
+.code-tab.active{background:#fff0e3;color:var(--orange-dark)}
+.code-tab span{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#f1f3f6;color:#758297;font-size:8px}
+.code-tab.active span{background:#ffdfc2;color:var(--orange-dark)}
+.code-main{min-width:0}
+.code-explanation{background:white;border:1px solid var(--border);border-radius:12px;padding:21px;margin-bottom:13px}
+.code-explanation h3{font:800 16px Manrope;color:var(--navy);margin-bottom:9px}
+.code-explanation p{font-size:11px;line-height:1.8;color:var(--muted)}
+.code-concept{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.code-concept span{background:#fff3e9;color:#ab5b23;padding:6px 8px;border-radius:5px;font-size:8px;font-weight:800}
+.code-panel{background:#111b2c;border-radius:12px;overflow:hidden;border:1px solid #29364b}
+.code-panel-top{height:44px;padding:0 15px;border-bottom:1px solid #2e3a4d;display:flex;justify-content:space-between;align-items:center}
+.code-panel-top span{font-size:9px;color:#afbdd0;font-weight:700}
+.copy-code{border:1px solid #39465c;color:#d0d9e5;background:#202d42;border-radius:5px;padding:6px 10px;font-size:8px;font-weight:800}
+.copy-code:hover{background:var(--orange);border-color:var(--orange);color:white}
+.code-panel pre{padding:20px;overflow:auto;max-height:500px;color:#d6e0ee;font:10px/1.85 Consolas,Monaco,monospace;tab-size:2;white-space:pre}
+.code-panel code{font:inherit}
+.code-footer{display:flex;justify-content:space-between;gap:10px;padding:11px 15px;border-top:1px solid #2b384b;color:#8494aa;font-size:8px}
+.code-warning{padding:13px;background:#fff6eb;border-radius:8px;color:#90623e;font-size:9px;line-height:1.7;margin-top:12px}
+.hidden-code{display:none}
+.code-file-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.code-file{padding:13px;border:1px solid #eceef1;border-radius:8px;background:white}
+.code-file strong{display:block;font-size:9px;color:var(--navy);margin-bottom:5px}
+.code-file span{display:block;font-size:8px;color:#8995a6;line-height:1.6}
+
+/* BENEFITS */
+
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.benefit-card{border:1px solid #edf0f3;background:white;border-radius:12px;padding:21px}
+.benefit-card .workflow-icon{margin-bottom:15px}
+.benefit-card h3{font:800 13px Manrope;color:var(--navy);margin-bottom:8px}
+.benefit-card p{font-size:10px;line-height:1.8;color:var(--muted)}
+
+/* INSTALL */
+
+.install-panel{background:var(--navy);border-radius:18px;overflow:hidden;color:white}
+.install-head{padding:28px 30px;border-bottom:1px solid #ffffff17}
+.install-head h3{font:800 20px Manrope;margin-bottom:7px}
+.install-head p{color:#aab7c9;font-size:11px;line-height:1.7}
+.install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:26px 30px}
+.install-step{border:1px solid #ffffff18;background:#ffffff08;border-radius:10px;padding:16px}
+.install-step .number{font:800 10px Manrope;color:#ffad72;margin-bottom:11px}
+.install-step strong{font-size:11px;display:block;margin-bottom:10px}
+.install-step code{display:block;background:#101a2a;border:1px solid #ffffff15;border-radius:6px;padding:10px;color:#9ee4c0;font:9px/1.7 Consolas,monospace;overflow-wrap:anywhere}
+.install-step p{font-size:9px;line-height:1.7;color:#96a6bc;margin-top:9px}
+.install-foot{padding:0 30px 25px;font-size:9px;color:#97a6bb}
+.install-foot b{color:#ffb77d}
+
+/* LEARN */
+
+.learn-banner{
+  background:linear-gradient(120deg,#fff3e7,#fffaf5);
+  border:1px solid #f7dfcb;border-radius:17px;padding:31px;
+  display:flex;justify-content:space-between;align-items:center;gap:25px
+}
+.learn-banner h3{font:800 21px Manrope;color:var(--navy);margin-bottom:8px}
+.learn-banner p{font-size:11px;color:#7f8998;line-height:1.8;max-width:650px}
+.learn-banner .btn{flex-shrink:0}
+
+/* UNCODEMY ADVERTISEMENT */
+
+.uncodemy-section{padding:80px 0;background:white}
+.uncodemy-card{
+  position:relative;overflow:hidden;background:var(--navy);
+  border-radius:20px;padding:48px;display:grid;
+  grid-template-columns:1fr .8fr;gap:30px;align-items:center
+}
+.uncodemy-card:before{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  border:65px solid #f47b2017;right:-100px;top:-180px
+}
+.uc-content{position:relative;z-index:1}
+.uc-eyebrow{color:#ffb175;font-size:9px;font-weight:900;letter-spacing:1.8px;margin-bottom:15px}
+.uc-title{font:800 clamp(26px,3.5vw,39px)/1.2 Manrope;color:white;margin-bottom:14px;letter-spacing:-1px}
+.uc-title span{color:#ff9848}
+.uc-description{font-size:12px;color:#b2bdcd;line-height:1.85;max-width:520px;margin-bottom:22px}
+.uc-points{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.uc-points span{padding:8px 10px;background:#ffffff10;border:1px solid #ffffff18;border-radius:6px;font-size:9px;color:#e4e9f1}
+.uc-visual{
+  position:relative;z-index:1;background:#fff;border-radius:14px;
+  padding:22px;max-width:330px;justify-self:end;box-shadow:0 20px 50px #10182750;width:100%
+}
+.uc-brand-lockup{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.uc-mark{height:39px;width:39px;background:var(--orange);display:grid;place-items:center;border-radius:10px;color:white;font:900 20px Manrope}
+.uc-brand-lockup strong{font:800 20px Manrope;color:var(--navy)}
+.uc-brand-lockup strong span{color:var(--orange)}
+.uc-course{padding:13px 0;border-bottom:1px solid #edf0f3;display:flex;align-items:center;gap:11px}
+.uc-course:last-child{border:0}
+.uc-course-icon{width:35px;height:35px;border-radius:9px;background:#fff0e4;color:var(--orange);display:grid;place-items:center;font-size:13px;font-weight:900}
+.uc-course strong{display:block;color:var(--navy);font-size:10px}
+.uc-course small{font-size:8px;color:#8b96a7}
+.uc-visual-note{font-size:8px;color:#9ba5b2;margin-top:13px;text-align:center}
+
+/* FAQ */
+
+.faq-list{max-width:800px;margin:auto;display:grid;gap:10px}
+.faq-item{background:white;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-question{width:100%;background:white;border:0;padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:15px;text-align:left;font-size:11px;font-weight:800;color:var(--navy)}
+.faq-question span:last-child{width:25px;height:25px;background:#fff2e6;color:var(--orange);display:grid;place-items:center;border-radius:7px;font-size:16px;flex-shrink:0;transition:.2s}
+.faq-answer{display:none;padding:0 19px 18px;color:#758196;font-size:10px;line-height:1.85}
+.faq-item.active .faq-answer{display:block}
+.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
+
+/* FOOTER */
+
+.footer{background:#131e31;padding:45px 0 20px;color:white}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:35px}
+.footer-brand .brand-name{color:white}
+.footer-brand>p{max-width:300px;color:#91a0b5;font-size:10px;line-height:1.8;margin-top:14px}
+.footer-col h4{font:800 11px Manrope;margin-bottom:15px}
+.footer-col a{display:block;color:#9ba8b9;font-size:10px;margin:10px 0;transition:.2s}
+.footer-col a:hover{color:#ffad72}
+.footer-bottom{border-top:1px solid #ffffff17;padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8190a5;font-size:9px}
+.footer-bottom strong{color:#ffb178}
+
+/* TOAST / SCROLL */
+
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:2000;
+  background:#19273c;color:white;padding:13px 17px;border-radius:9px;
+  font-size:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);
+  pointer-events:none;transition:.25s
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.back-top{
+  position:fixed;right:20px;bottom:75px;width:39px;height:39px;
+  background:var(--orange);color:white;border:0;border-radius:10px;
+  display:grid;place-items:center;box-shadow:0 5px 15px #f47b2040;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s;z-index:700
+}
+.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+  .nav-links{gap:15px}
+  .nav-links a{font-size:11px}
+  .hero-grid{gap:32px}
+  .hero h1{font-size:52px}
+  .workflow-grid{grid-template-columns:repeat(2,1fr)}
+  .stack-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:780px){
+  .section{padding:75px 0}
+  .navbar{height:68px}
+  .mobile-toggle{display:grid;place-items:center}
+  .nav-links{
+    display:none;position:absolute;top:68px;left:0;width:100%;
+    background:white;border-bottom:1px solid var(--border);
+    padding:15px 22px 20px;box-shadow:0 15px 25px #1722380b
+  }
+  .nav-links.open{display:grid;gap:0}
+  .nav-links a{padding:12px 2px;border-bottom:1px solid #f0f1f3}
+  .nav-actions .nav-cta{display:none}
+  .hero{padding:65px 0 55px}
+  .hero-grid,.two-col{grid-template-columns:1fr;gap:45px}
+  .hero h1{font-size:52px}
+  .hero-visual{max-width:590px;margin:auto;width:100%}
+  .floating-chip{left:-5px}
+  .fact-grid{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(2){border-right:0}
+  .fact:nth-child(-n+2){border-bottom:1px solid #f0eee9}
+  .architecture{padding:20px}
+  .arch-row{grid-template-columns:1fr;gap:19px}
+  .arch-node:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-22px;transform:translateX(50%)}
+  .code-layout{grid-template-columns:1fr}
+  .code-sidebar{position:static;display:flex;overflow:auto;gap:5px}
+  .code-sidebar-label{display:none}
+  .code-tab{white-space:nowrap;width:auto;flex-shrink:0}
+  .uncodemy-card{grid-template-columns:1fr;padding:32px}
+  .uc-visual{justify-self:start}
+  .install-steps{grid-template-columns:1fr}
+  .install-step{display:grid;grid-template-columns:35px 1fr;gap:0 10px}
+  .install-step .number{grid-row:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+}
+@media(max-width:540px){
+  .container{width:min(100% - 30px,1160px)}
+  .hero h1{font-size:43px;letter-spacing:-2px}
+  .hero-description{font-size:13px}
+  .hero-buttons{display:grid;grid-template-columns:1fr 1fr}
+  .hero-buttons .btn{padding:12px 9px;font-size:10px}
+  .hero-points{gap:10px}
+  .preview-body{grid-template-columns:76px 1fr;min-height:315px}
+  .preview-sidebar{padding:13px 6px}
+  .preview-side-item{font-size:7px;gap:4px}
+  .preview-main{padding:15px 9px}
+  .preview-stats{gap:4px}
+  .preview-stat{padding:8px 5px}
+  .preview-stat strong{font-size:14px}
+  .floating-chip{bottom:10px;left:-4px;transform:scale(.88);transform-origin:left bottom}
+  .workflow-grid,.benefit-grid,.stack-grid{grid-template-columns:1fr}
+  .fact{padding:17px 10px}
+  .fact strong{font-size:14px}
+  .fact small{font-size:8px}
+  .demo-shell{padding:14px}
+  .demo-top{align-items:flex-start}
+  .demo-results{grid-template-columns:1fr}
+  .demo-result{padding:11px}
+  .code-sidebar{margin:0 -5px}
+  .code-tab{font-size:9px;padding:9px}
+  .code-panel pre{font-size:9px;padding:14px}
+  .code-file-list{grid-template-columns:1fr}
+  .install-head,.install-steps{padding:20px}
+  .install-foot{padding:0 20px 20px}
+  .learn-banner{padding:22px;align-items:flex-start;flex-direction:column}
+  .uncodemy-card{padding:24px}
+  .uc-title{font-size:28px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+  .footer-bottom{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <div class="brand-symbol">B</div>
+      <div>
+        <div class="brand-name">BugReport<span>AI</span></div>
+        <span class="brand-sub">QA INTELLIGENCE</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#technology">Tech Stack</a>
+      <a href="#code">Code Walkthrough</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="https://uncodemy.com/" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Explore Courses ↗
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div class="hero-content reveal">
+      <div class="hero-badge">
+        <i></i> AI-POWERED SOFTWARE TESTING
+      </div>
+
+      <h1>Turn test failures into <span>smart bug reports.</span></h1>
+
+      <p class="hero-description">
+        Meet BugReport AI — an automated bug report generator that converts
+        failed Playwright test executions into structured, understandable
+        and actionable bug reports using AI.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#demo" class="btn btn-primary">Try Interactive Demo →</a>
+        <a href="#code" class="btn btn-secondary">Explore Source Code ↗</a>
+      </div>
+
+      <div class="hero-points">
+        <div class="hero-point">✓ Playwright Automation</div>
+        <div class="hero-point">✓ AI-Assisted Analysis</div>
+        <div class="hero-point">✓ MERN Technologies</div>
+      </div>
+
+      <div class="hero-note">
+        A practical project for beginners, QA engineers and full-stack developers.
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="preview-window">
+        <div class="preview-top">
+          <div class="preview-brand">BugReport<span>AI</span></div>
+          <div class="preview-top-right">
+            <span class="preview-status">● System operational</span>
+            <span class="preview-avatar">QA</span>
+          </div>
+        </div>
+
+        <div class="preview-body">
+          <aside class="preview-sidebar">
+            <div class="preview-side-title">WORKSPACE</div>
+            <div class="preview-side-item active"><b></b> Overview</div>
+            <div class="preview-side-item">◈ Bug reports</div>
+            <div class="preview-side-item">▣ Test runs</div>
+            <div class="preview-side-title" style="margin-top:23px">SETTINGS</div>
+            <div class="preview-side-item">⚙ Settings</div>
+          </aside>
+
+          <div class="preview-main">
+            <div class="preview-greeting">Quality overview</div>
+            <div class="preview-sub">Your latest automated testing activity.</div>
+
+            <div class="preview-stats">
+              <div class="preview-stat">
+                <small>TEST RUNS</small>
+                <strong>24</strong>
+              </div>
+              <div class="preview-stat">
+                <small>PASSED</small>
+                <strong>98</strong>
+              </div>
+              <div class="preview-stat">
+                <small>FAILED</small>
+                <strong class="danger">22</strong>
+              </div>
+            </div>
+
+            <div class="preview-chart-panel">
+              <div class="preview-chart-top">
+                <strong>Failure activity</strong>
+                <small>LAST 7 DAYS</small>
+              </div>
+              <div class="chart-bars">
+                <span style="height:29%"></span>
+                <span style="height:45%"></span>
+                <span style="height:35%"></span>
+                <span style="height:75%"></span>
+                <span style="height:49%"></span>
+                <span style="height:89%"></span>
+                <span style="height:61%"></span>
+              </div>
+            </div>
+
+            <div class="preview-finding">
+              <div class="preview-finding-heading">
+                Recent findings <span style="color:#ed8a3c">View all →</span>
+              </div>
+              <div class="preview-finding-row">
+                <i class="finding-dot"></i>
+                <span>Dashboard API failure</span>
+                <span class="finding-tag">HIGH</span>
+              </div>
+              <div class="preview-finding-row">
+                <i class="finding-dot"></i>
+                <span>Password reset error</span>
+                <span class="finding-tag">MEDIUM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-chip">
+        <div class="floating-chip-icon">✓</div>
+        <div>
+          <strong>AI report generated</strong>
+          <small>Evidence-backed report ready</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUICK FACTS -->
+
+<section class="quick-facts">
+  <div class="container fact-grid">
+    <div class="fact">
+      <div class="fact-icon">⌘</div>
+      <div><strong>Playwright</strong><small>Browser automation</small></div>
+    </div>
+    <div class="fact">
+      <div class="fact-icon">✳</div>
+      <div><strong>AI Analysis</strong><small>Smart report generation</small></div>
+    </div>
+    <div class="fact">
+      <div class="fact-icon">⚡</div>
+      <div><strong>Node.js</strong><small>Backend processing</small></div>
+    </div>
+    <div class="fact">
+      <div class="fact-icon">▤</div>
+      <div><strong>MongoDB concepts</strong><small>Data management learning</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+
+<section class="section" id="overview">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> PROJECT INTRODUCTION</div>
+      <h2>What exactly is BugReport AI?</h2>
+      <p>
+        BugReport AI is a QA automation project that helps testing teams
+        reduce repetitive documentation work. It collects failed test
+        execution details, analyses the available evidence and prepares
+        a professional bug report.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="problem-list reveal">
+
+        <div class="problem-item">
+          <div class="item-icon bad">!</div>
+          <div>
+            <strong>The traditional problem</strong>
+            <p>Testers manually inspect errors, screenshots and logs, then write every bug report from scratch.</p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <div class="item-icon bad">×</div>
+          <div>
+            <strong>Repetitive documentation</strong>
+            <p>When multiple test cases fail, preparing consistent reports consumes valuable QA time.</p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <div class="item-icon bad">?</div>
+          <div>
+            <strong>Incomplete information</strong>
+            <p>Missing reproduction steps or technical evidence can make debugging difficult for developers.</p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <div class="item-icon good">✓</div>
+          <div>
+            <strong>The BugReport AI solution</strong>
+            <p>Automatically collect failure data and create a structured draft that a QA engineer can review and approve.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="solution-card reveal">
+        <div class="solution-icon">✳</div>
+        <h3>From failed test to actionable report.</h3>
+        <p>
+          Instead of starting with an empty bug report, the QA engineer
+          gets a ready-to-review draft with the relevant test evidence.
+        </p>
+
+        <div class="solution-flow">
+          <div><span>01</span> Automated test fails</div>
+          <div><span>02</span> Error and evidence collected</div>
+          <div><span>03</span> AI analyses the failure</div>
+          <div><span>04</span> Structured report generated</div>
+          <div><span>05</span> QA reviews and approves</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+
+<section class="section section-soft" id="workflow">
+  <div class="container">
+
+    <div class="section-heading center reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> END-TO-END PROCESS</div>
+      <h2>How does the project work?</h2>
+      <p>
+        Understand the complete process in six simple steps.
+        Each step has a specific responsibility inside the application.
+      </p>
+    </div>
+
+    <div class="workflow-grid">
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 01</div>
+        <div class="workflow-icon">▶</div>
+        <h3>Automated Test Execution</h3>
+        <p>
+          Playwright opens the bundled QA demo application in a Chromium
+          browser and executes predefined test scenarios.
+        </p>
+        <span class="mini-label">PLAYWRIGHT</span>
+      </div>
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 02</div>
+        <div class="workflow-icon">⚠</div>
+        <h3>Failure Detection</h3>
+        <p>
+          Each test result is checked. When an assertion fails or an
+          expected response does not arrive, the runner records the failure.
+        </p>
+        <span class="mini-label">ASSERTIONS & ERROR HANDLING</span>
+      </div>
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 03</div>
+        <div class="workflow-icon">▤</div>
+        <h3>Evidence Collection</h3>
+        <p>
+          The runner collects screenshots, stack traces, browser console
+          errors, network errors and environment details.
+        </p>
+        <span class="mini-label">SCREENSHOTS & LOGS</span>
+      </div>
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 04</div>
+        <div class="workflow-icon">✳</div>
+        <h3>AI Analysis</h3>
+        <p>
+          The local analysis engine classifies common failures. An
+          optional OpenAI integration can generate richer explanations.
+        </p>
+        <span class="mini-label">AI / LOCAL RULES</span>
+      </div>
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 05</div>
+        <div class="workflow-icon">▣</div>
+        <h3>Bug Report Generation</h3>
+        <p>
+          Available evidence is converted into a report with a title,
+          expected result, actual result, severity and reproduction steps.
+        </p>
+        <span class="mini-label">STRUCTURED REPORT</span>
+      </div>
+
+      <div class="workflow-card reveal">
+        <div class="workflow-number">STEP 06</div>
+        <div class="workflow-icon">✓</div>
+        <h3>Review and Export</h3>
+        <p>
+          QA engineers can edit, approve, search, filter, delete and
+          export reports in CSV or JSON format.
+        </p>
+        <span class="mini-label">HUMAN APPROVAL</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE DEMO -->
+
+<section class="section section-dark" id="demo">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker" style="color:#ffb176"><i class="kicker-dot"></i> INTERACTIVE EXPERIENCE</div>
+      <h2>See a bug report being generated.</h2>
+      <p>
+        Try the sample test execution below. It demonstrates how
+        successful tests, intentional failures and generated reports
+        appear in BugReport AI.
+      </p>
+    </div>
+
+    <div class="demo-shell reveal">
+
+      <div class="demo-top">
+        <div class="demo-title">
+          <div class="demo-title-icon">⌘</div>
+          <div>
+            <strong>Playwright Test Runner</strong>
+            <small>Bundled QA Sandbox · Chromium</small>
+          </div>
+        </div>
+        <div class="demo-online"><i></i> Interactive preview</div>
+      </div>
+
+      <div class="demo-console">
+        <div class="console-header">
+          <div class="console-dots"><i></i><i></i><i></i></div>
+          <small>bugreport-ai / test-execution</small>
+          <small id="demoStatus">READY</small>
+        </div>
+
+        <div class="demo-terminal" id="demoTerminal" aria-live="polite">
+          <div class="terminal-muted">$ bugreport-ai run demo-suite</div>
+          <div>Ready to execute sample test scenarios.</div>
+          <div class="terminal-muted">Click "Run sample tests" to begin...</div>
+        </div>
+      </div>
+
+      <div class="demo-controls">
+        <button class="btn btn-primary" id="runDemoButton">
+          ▶ Run sample tests
+        </button>
+        <button class="btn btn-secondary" id="resetDemoButton">
+          ↻ Reset preview
+        </button>
+        <span class="demo-helper">Sample simulation · Does not connect to your backend.</span>
+      </div>
+
+      <div class="demo-results" id="demoResults"></div>
+
+      <div class="demo-report-detail" id="demoReportDetail">
+        <h4>Generated bug report</h4>
+        <div id="demoReportContent"></div>
+        <button class="btn btn-primary" id="copyReport" style="margin-top:10px">
+          Copy sample report
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="section" id="architecture">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> SYSTEM DESIGN</div>
+      <h2>Understand the project architecture.</h2>
+      <p>
+        Every component has a defined responsibility. The browser,
+        test runner, backend, AI service and storage work together.
+      </p>
+    </div>
+
+    <div class="architecture reveal">
+
+      <div class="architecture-top">
+        <div>
+          <h3>BugReport AI – High-level architecture</h3>
+          <p>How data travels through the application</p>
+        </div>
+        <span class="arch-tag">SYSTEM FLOW</span>
+      </div>
+
+      <div class="arch-row">
+
+        <div class="arch-node">
+          <div class="arch-node-icon">◈</div>
+          <strong>React UI</strong>
+          <small>Dashboard, reports and user actions</small>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-icon">⇄</div>
+          <strong>Express API</strong>
+          <small>Routes and backend requests</small>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-icon">⌘</div>
+          <strong>Playwright</strong>
+          <small>Browser test execution</small>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-icon">✳</div>
+          <strong>AI Analyzer</strong>
+          <small>Failure classification and analysis</small>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-node-icon">▤</div>
+          <strong>JSON Store</strong>
+          <small>Runs and reports persistence</small>
+        </div>
+
+      </div>
+
+      <div class="architecture-note">
+        <strong>Important:</strong> The actual Playwright runner is triggered
+        through the Express API. The test runner collects browser evidence,
+        calls the analyzer and saves execution records. The React dashboard
+        then reads this information through REST APIs. The project uses
+        local JSON storage rather than requiring a separate MongoDB server.
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section class="section section-soft" id="technology">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> TECHNOLOGIES USED</div>
+      <h2>Tools behind the project.</h2>
+      <p>
+        A practical combination of modern frontend development,
+        backend APIs, browser automation and AI integration.
+      </p>
+    </div>
+
+    <div class="stack-grid">
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">⚛</div>
+        <div>
+          <h3>React.js</h3>
+          <p>Builds the interactive dashboard, report management interface and settings pages.</p>
+          <small>Frontend framework</small>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">JS</div>
+        <div>
+          <h3>Node.js</h3>
+          <p>Executes backend JavaScript, processes test results and coordinates services.</p>
+          <small>Runtime environment</small>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">EX</div>
+        <div>
+          <h3>Express.js</h3>
+          <p>Provides REST endpoints for test execution, report operations and health checks.</p>
+          <small>Backend framework</small>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">PW</div>
+        <div>
+          <h3>Playwright</h3>
+          <p>Automates browsers, verifies UI behaviour and captures failed test evidence.</p>
+          <small>Browser automation</small>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">AI</div>
+        <div>
+          <h3>OpenAI API / Local Analysis</h3>
+          <p>Analyses collected failure information and prepares structured bug report content.</p>
+          <small>Optional external AI integration</small>
+        </div>
+      </div>
+
+      <div class="stack-card reveal">
+        <div class="stack-logo">DB</div>
+        <div>
+          <h3>JSON Data Store</h3>
+          <p>Persists test execution records and generated bug reports without a database server.</p>
+          <small>Local persistence</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CODE WALKTHROUGH -->
+
+<section class="section" id="code">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> BEGINNER-FRIENDLY LEARNING</div>
+      <h2>Learn how the code actually works.</h2>
+      <p>
+        Don't just use the application. Understand the logic behind it.
+        Explore the most important project files, their responsibilities
+        and the core implementation step by step.
+      </p>
+    </div>
+
+    <div class="code-layout reveal">
+
+      <div class="code-sidebar">
+        <div class="code-sidebar-label">SOURCE CODE MODULES</div>
+
+        <button class="code-tab active" data-code="runner">
+          <span>01</span> Test Runner
+        </button>
+
+        <button class="code-tab" data-code="analyzer">
+          <span>02</span> AI Analyzer
+        </button>
+
+        <button class="code-tab" data-code="store">
+          <span>03</span> Data Storage
+        </button>
+
+        <button class="code-tab" data-code="server">
+          <span>04</span> Express API
+        </button>
+
+        <button class="code-tab" data-code="frontend">
+          <span>05</span> API Client
+        </button>
+
+        <button class="code-tab" data-code="test">
+          <span>06</span> Sample Test
+        </button>
+      </div>
+
+      <div class="code-main">
+
+        <div class="code-explanation">
+          <h3 id="codeTitle">01. Playwright Test Runner</h3>
+          <p id="codeDescription">
+            This is the central module responsible for executing automated
+            tests. It launches Chromium, runs each test case, catches errors,
+            saves screenshots, passes failures to the AI analyzer and stores
+            the generated reports.
+          </p>
+          <div class="code-concept" id="codeConcepts">
+            <span>Async / Await</span>
+            <span>Playwright</span>
+            <span>Error Handling</span>
+            <span>File System</span>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-top">
+            <span id="codeFileName">server/services/runner.js</span>
+            <button class="copy-code" id="copyCode">COPY CODE</button>
+          </div>
+
+          <pre><code id="codeContent"></code></pre>
+
+          <div class="code-footer">
+            <span id="codeLanguage">JavaScript · ES Modules</span>
+            <span>Core implementation walkthrough</span>
+          </div>
+        </div>
+
+        <div class="code-warning">
+          <strong>Learning note:</strong> These are the key implementation
+          sections of the actual project architecture, presented in an
+          easier-to-follow form. They are educational walkthrough excerpts,
+          not a substitute for every line of the complete React UI, CSS,
+          backend and configuration files in the runnable project.
+        </div>
+
+        <div class="code-file-list">
+          <div class="code-file">
+            <strong>server/services/runner.js</strong>
+            <span>Executes Playwright scenarios and collects failure evidence.</span>
+          </div>
+          <div class="code-file">
+            <strong>server/services/analyzer.js</strong>
+            <span>Classifies failures and optionally calls the OpenAI API.</span>
+          </div>
+          <div class="code-file">
+            <strong>server/services/store.js</strong>
+            <span>Reads and writes test execution and report data.</span>
+          </div>
+          <div class="code-file">
+            <strong>server/index.js</strong>
+            <span>Defines API endpoints and starts the Express server.</span>
+          </div>
+          <div class="code-file">
+            <strong>src/App.jsx</strong>
+            <span>Renders dashboard, filters, report modal, run history and settings.</span>
+          </div>
+          <div class="code-file">
+            <strong>src/lib/api.js</strong>
+            <span>Provides reusable frontend HTTP requests and formatting functions.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section class="section section-soft" id="benefits">
+  <div class="container">
+
+    <div class="section-heading center reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> PROJECT BENEFITS</div>
+      <h2>Why is this project useful?</h2>
+      <p>
+        The objective is not to replace QA engineers.
+        It is to reduce repetitive work and help teams work more efficiently.
+      </p>
+    </div>
+
+    <div class="benefit-grid">
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">⚡</div>
+        <h3>Save Reporting Time</h3>
+        <p>Generate structured report drafts automatically rather than writing every report from scratch.</p>
+      </div>
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">▤</div>
+        <h3>Consistent Documentation</h3>
+        <p>Every generated report follows a standard structure with expected and actual results.</p>
+      </div>
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">⌕</div>
+        <h3>Evidence-Based Debugging</h3>
+        <p>Keep screenshots, stack traces and relevant logs alongside the failure description.</p>
+      </div>
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">♧</div>
+        <h3>Easy Collaboration</h3>
+        <p>Developers receive more structured information for reproducing and investigating issues.</p>
+      </div>
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">◉</div>
+        <h3>Historical Tracking</h3>
+        <p>Save previous test runs and reports so teams can review testing activity.</p>
+      </div>
+
+      <div class="benefit-card reveal">
+        <div class="workflow-icon">↗</div>
+        <h3>Expandable Architecture</h3>
+        <p>Build upon the project with CI/CD, Jira, GitHub Issues and additional automation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RUN LOCALLY -->
+
+<section class="section" id="run">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> GETTING STARTED</div>
+      <h2>Run the project on your computer.</h2>
+      <p>
+        Follow these steps to install dependencies, configure Playwright
+        and start the complete BugReport AI application.
+      </p>
+    </div>
+
+    <div class="install-panel reveal">
+
+      <div class="install-head">
+        <h3>Start BugReport AI locally</h3>
+        <p>Requirements: Node.js 20.19+ (or 22.12+ recommended), npm and internet access for the initial installation.</p>
+      </div>
+
+      <div class="install-steps">
+
+        <div class="install-step">
+          <div class="number">01</div>
+          <div>
+            <strong>Install dependencies</strong>
+            <code>npm install</code>
+            <p>Open the terminal in your extracted project directory and install the packages.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="number">02</div>
+          <div>
+            <strong>Install Playwright browser</strong>
+            <code>npm run setup:browser</code>
+            <p>Downloads Chromium so the automated testing engine can run browser scenarios.</p>
+          </div>
+        </div>
+
+        <div class="install-step">
+          <div class="number">03</div>
+          <div>
+            <strong>Start the application</strong>
+            <code>npm run dev</code>
+            <p>Starts the API server and Vite development server.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="install-foot">
+        <b>Frontend:</b> http://localhost:5173
+        &nbsp; · &nbsp;
+        <b>Backend:</b> http://localhost:5000
+        &nbsp; · &nbsp;
+        <b>QA Sandbox:</b> http://localhost:5000/demo
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- LEARNING -->
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="learn-banner reveal">
+      <div>
+        <h3>New to Playwright or AI-powered testing?</h3>
+        <p>
+          Start with the workflow, explore the sample execution, and then
+          study each source module. You do not need to understand every line
+          of code at once. Learn one concept, run it, and observe the result.
+        </p>
+      </div>
+      <a href="#code" class="btn btn-primary">Start Learning →</a>
+    </div>
+  </div>
+</section>
+
+<!-- UNCODEMY ADVERTISEMENT -->
+
+<section class="uncodemy-section" id="uncodemy">
+  <div class="container">
+
+    <div class="uncodemy-card reveal">
+
+      <div class="uc-content">
+        <div class="uc-eyebrow">YOUR NEXT STEP IN TECH EDUCATION</div>
+
+        <h2 class="uc-title">
+          Learn. Build. Grow.<br>
+          Build your career with <span>Uncodemy.</span>
+        </h2>
+
+        <p class="uc-description">
+          Want to go beyond project tutorials? Explore technology courses
+          and structured learning opportunities with Uncodemy.
+          Strengthen your practical skills and keep building real-world projects.
+        </p>
+
+        <div class="uc-points">
+          <span>✓ Practical Learning</span>
+          <span>✓ Industry-Oriented Skills</span>
+          <span>✓ Technology Training</span>
+          <span>✓ Career Guidance</span>
+        </div>
+
+        <a href="https://uncodemy.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Explore More Courses ↗
+        </a>
+      </div>
+
+      <div class="uc-visual">
+        
+<div class="uc-brand-lockup">
+  <img
+    src="https://uncodemy.com/uc-layout/img/Logo.webp"
+    alt="Uncodemy Official Logo"
+    class="uc-logo"
+  >
+</div>
+
+
+        <div class="uc-course">
+          <div class="uc-course-icon">JS</div>
+          <div><strong>Full Stack Development</strong><small>Build modern web applications</small></div>
+        </div>
+
+        <div class="uc-course">
+          <div class="uc-course-icon">AI</div>
+          <div><strong>AI & Machine Learning</strong><small>Explore intelligent technologies</small></div>
+        </div>
+
+        <div class="uc-course">
+          <div class="uc-course-icon">QA</div>
+          <div><strong>Software Testing</strong><small>Learn quality engineering concepts</small></div>
+        </div>
+
+        <div class="uc-course">
+          <div class="uc-course-icon">DB</div>
+          <div><strong>Data & Technology Skills</strong><small>Develop practical knowledge</small></div>
+        </div>
+
+        <p class="uc-visual-note">Explore available programs at uncodemy.com</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section section-soft" id="faq">
+  <div class="container">
+
+    <div class="section-heading center reveal">
+      <div class="section-kicker"><i class="kicker-dot"></i> COMMON QUESTIONS</div>
+      <h2>Frequently asked questions.</h2>
+      <p>Quick answers to common questions about BugReport AI.</p>
+    </div>
+
+    <div class="faq-list reveal">
+
+      <div class="faq-item active">
+        <button class="faq-question">
+          What is BugReport AI?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          BugReport AI is an AI-assisted automated bug reporting application.
+          It uses Playwright to execute tests, collects failure evidence,
+          analyses failures and generates structured reports for QA review.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Do I need an OpenAI API key?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          No. The project includes a local rule-based analysis engine.
+          An OpenAI API key is optional and can be configured securely
+          on the backend for richer AI-generated explanations.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Does every failed test mean there is a bug?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          No. A failed test can also be caused by an incorrect test script,
+          unavailable environment, network problem, missing data or flaky
+          behaviour. Generated reports should always be reviewed by a QA engineer.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can beginners understand this project?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. The project is divided into independent modules.
+          Beginners can first understand browser automation, then learn
+          failure detection, API communication, AI analysis and storage.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Does the project use MongoDB?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          This particular version uses a local JSON data store, so you do
+          not need to configure MongoDB. You can later replace it with
+          MongoDB as an advanced development exercise.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I connect my own application?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. The current Playwright runner targets a bundled QA Sandbox.
+          To test your own application, adapt the scenarios in
+          server/services/runner.js and configure the appropriate test URL.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can generated reports be exported?
+          <span>+</span>
+        </button>
+        <div class="faq-answer">
+          Yes. The dashboard supports exporting reports in CSV and JSON formats.
+          Jira and GitHub Issues integrations are possible future enhancements,
+          not included as active integrations in this version.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <div class="brand-symbol">B</div>
+          <div>
+            <div class="brand-name">BugReport<span>AI</span></div>
+            <span class="brand-sub">QA INTELLIGENCE</span>
+          </div>
+        </a>
+
+        <p>
+          Making software testing more understandable and bug reporting
+          more efficient through automation and AI-assisted analysis.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore Project</h4>
+        <a href="#overview">Project Overview</a>
+        <a href="#workflow">Working Workflow</a>
+        <a href="#demo">Interactive Demo</a>
+        <a href="#architecture">Architecture</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learn More</h4>
+        <a href="#technology">Technologies</a>
+        <a href="#code">Code Walkthrough</a>
+        <a href="#run">Run Project</a>
+        <a href="https://uncodemy.com/" target="_blank" rel="noopener noreferrer">Uncodemy Courses ↗</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> BugReport AI. Project documentation and learning showcase.</span>
+      <span>Designed with <strong>♥</strong> for learning and innovation.</span>
+    </div>
+
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- HIDDEN CODE WALKTHROUGH SOURCES -->
+
+<script type="text/plain" id="source-runner">
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { analyzeFailure } from './analyzer.js';
+import { updateStore } from './store.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const EVIDENCE_DIR = path.resolve(__dirname, '../storage/evidence');
+const makeId = (prefix) =>
+  `${prefix}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
+function assertEqual(actual, expected, message) {
+  if (actual !== expected) {
+    const error = new Error(message);
+    error.expected = String(expected);
+    error.actual = String(actual);
+    throw error;
+  }
+}
+
+async function captureFailure(page, evidencePath) {
+  try {
+    await page.screenshot({
+      path: evidencePath,
+      fullPage: true,
+      animations: 'disabled',
+      timeout: 7000
+    });
+
+    return `/evidence/${path.basename(evidencePath)}`;
+  } catch (error) {
+    console.warn('Screenshot capture failed:', error.message);
+    return null;
+  }
+}
+
+export async function runDemoSuite(baseUrl) {
+  await fs.mkdir(EVIDENCE_DIR, { recursive: true });
+
+  const runId = makeId('RUN');
+  const startedAt = new Date().toISOString();
+  const startedClock = Date.now();
+
+  const browser = await chromium.launch({ headless: true });
+
+  const testCases = [
+    {
+      name: 'Login with valid credentials',
+      expected: 'Welcome panel should become visible.',
+      run: async (page) => {
+        await page.goto(`${baseUrl}/demo`);
+        await page.locator('#email').fill('qa@demo.com');
+        await page.locator('#password').fill('DemoPass123!');
+        await page.locator('#login').click();
+        await page.locator('#welcome').waitFor({
+          state: 'visible'
+        });
+      }
+    },
+    {
+      name: 'Dashboard data loads successfully',
+      expected: 'Dashboard API should return HTTP 200.',
+      run: async (page) => {
+        await page.goto(`${baseUrl}/demo`);
+        const responsePromise = page.waitForResponse(
+          response => response.url().includes('/api/demo/dashboard')
+        );
+        await page.locator('#load-dashboard').click();
+        const response = await responsePromise;
+
+        assertEqual(
+          response.status(),
+          200,
+          'Dashboard API did not return success.'
+        );
+      }
+    }
+  ];
+
+  const results = [];
+
+  for (const testCase of testCases) {
+    const page = await browser.newPage();
+
+    let status = 'passed';
+    let errorMessage = null;
+    let screenshot = null;
+
+    try {
+      await testCase.run(page);
+    } catch (error) {
+      status = 'failed';
+      errorMessage = error.message;
+
+      screenshot = await captureFailure(
+        page,
+        path.join(EVIDENCE_DIR, `${runId}-${results.length + 1}.png`)
+      );
+    }
+
+    results.push({
+      name: testCase.name,
+      status,
+      error: errorMessage,
+      expected: testCase.expected,
+      screenshot
+    });
+
+    await page.close();
+  }
+
+  await browser.close();
+
+  // Only failed tests are passed to the analyzer.
+  const failedResults = results.filter(
+    result => result.status === 'failed'
+  );
+
+  const generatedReports = [];
+
+  for (const failure of failedResults) {
+    const analysis = await analyzeFailure(failure);
+
+    generatedReports.push({
+      id: makeId('BUG'),
+      runId,
+      createdAt: new Date().toISOString(),
+      testName: failure.name,
+      evidence: {
+        screenshot: failure.screenshot
+      },
+      rawError: failure.error,
+      ...analysis
+    });
+  }
+
+  const runRecord = {
+    id: runId,
+    startedAt,
+    durationMs: Date.now() - startedClock,
+    total: results.length,
+    passed: results.filter(item => item.status === 'passed').length,
+    failed: failedResults.length,
+    reportsGenerated: generatedReports.length,
+    results
+  };
+
+  await updateStore(data => {
+    data.runs.unshift(runRecord);
+    data.reports.unshift(...generatedReports);
+  });
+
+  return {
+    run: runRecord,
+    reports: generatedReports
+  };
+}
+</script>
+
+<script type="text/plain" id="source-analyzer">
+function classifyFailure(failure) {
+  const text = [
+    failure.name,
+    failure.error,
+    failure.actual,
+    failure.expected
+  ].join(' ').toLowerCase();
+
+  if (
+    text.includes('500') ||
+    text.includes('internal server')
+  ) {
+    return {
+      category: 'Backend / API',
+      severity: 'High',
+      priority: 'P1',
+      probableCause:
+        'The application API returned a server error.',
+      recommendation:
+        'Inspect the API handler and server logs.'
+    };
+  }
+
+  if (
+    text.includes('503') ||
+    text.includes('service unavailable')
+  ) {
+    return {
+      category: 'Service / Integration',
+      severity: 'Medium',
+      priority: 'P2',
+      probableCause:
+        'The requested service was unavailable.',
+      recommendation:
+        'Check service health and retry handling.'
+    };
+  }
+
+  if (
+    text.includes('timeout') ||
+    text.includes('timed out')
+  ) {
+    return {
+      category: 'Performance / Timeout',
+      severity: 'Medium',
+      priority: 'P2',
+      probableCause:
+        'An operation did not complete within the configured timeout.',
+      recommendation:
+        'Check rendering, selectors and operation latency.'
+    };
+  }
+
+  return {
+    category: 'Functional / Unknown',
+    severity: 'Medium',
+    priority: 'P2',
+    probableCause:
+      'The observed result did not match expected behaviour.',
+    recommendation:
+      'Reproduce the scenario and review available evidence.'
+  };
+}
+
+function localAnalysis(failure) {
+  const classification = classifyFailure(failure);
+
+  return {
+    title: failure.title || `${failure.name} failed`,
+    summary: failure.description ||
+      `Test "${failure.name}" did not complete as expected.`,
+    category: classification.category,
+    severity: classification.severity,
+    priority: classification.priority,
+    expectedResult: failure.expected,
+    actualResult: failure.actual || failure.error,
+    reproductionSteps: failure.steps || [],
+    probableCause: classification.probableCause,
+    recommendation: classification.recommendation,
+    confidence: 0.78,
+    analysisMode: 'Local rules'
+  };
+}
+
+export async function analyzeFailure(failure) {
+  const provider = process.env.AI_PROVIDER || 'local';
+  const apiKey = process.env.AI_API_KEY;
+
+  // Without a configured key, use local analysis.
+  if (provider !== 'openai' || !apiKey) {
+    return localAnalysis(failure);
+  }
+
+  const fallback = localAnalysis(failure);
+
+  try {
+    const response = await fetch(
+      'https://api.openai.com/v1/chat/completions',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: process.env.AI_MODEL || 'gpt-4o-mini',
+          temperature: 0.2,
+          response_format: {
+            type: 'json_object'
+          },
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are a senior QA analyst. Use only supplied evidence. Do not invent facts. Return a structured JSON bug report.'
+            },
+            {
+              role: 'user',
+              content: JSON.stringify(failure).slice(0, 14000)
+            }
+          ]
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`AI error: ${response.status}`);
+    }
+
+    const payload = await response.json();
+    const parsed = JSON.parse(
+      payload.choices[0].message.content
+    );
+
+    return {
+      ...fallback,
+      ...parsed,
+      analysisMode: 'OpenAI'
+    };
+
+  } catch (error) {
+    console.warn('AI unavailable:', error.message);
+    return {
+      ...fallback,
+      analysisMode: 'Local fallback'
+    };
+  }
+}
+</script>
+
+<script type="text/plain" id="source-store">
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, '../data');
+const DB_FILE = path.join(DATA_DIR, 'db.json');
+
+async function ensureStore() {
+  await fs.mkdir(DATA_DIR, { recursive: true });
+
+  try {
+    await fs.access(DB_FILE);
+  } catch {
+    await fs.writeFile(
+      DB_FILE,
+      JSON.stringify({
+        reports: [],
+        runs: []
+      }, null, 2)
+    );
+  }
+}
+
+export async function readStore() {
+  await ensureStore();
+
+  try {
+    const raw = await fs.readFile(DB_FILE, 'utf8');
+    const data = JSON.parse(raw);
+
+    return {
+      reports: Array.isArray(data.reports) ? data.reports : [],
+      runs: Array.isArray(data.runs) ? data.runs : []
+    };
+  } catch (error) {
+    console.error('Store read error:', error.message);
+    return {
+      reports: [],
+      runs: []
+    };
+  }
+}
+
+export async function writeStore(data) {
+  await ensureStore();
+
+  const temporaryFile = `${DB_FILE}.tmp`;
+
+  await fs.writeFile(
+    temporaryFile,
+    JSON.stringify(data, null, 2)
+  );
+
+  await fs.rename(temporaryFile, DB_FILE);
+}
+
+export async function updateStore(updater) {
+  const data = await readStore();
+
+  const result = await updater(data);
+
+  await writeStore(data);
+
+  return result;
+}
+</script>
+
+<script type="text/plain" id="source-server">
+import 'dotenv/config';
+import express from 'express';
+import {
+  readStore,
+  updateStore
+} from './services/store.js';
+import { runDemoSuite } from './services/runner.js';
+
+const app = express();
+const PORT = Number(process.env.PORT) || 5000;
+
+app.use(express.json({ limit: '2mb' }));
+
+// Health check.
+app.get('/api/health', (_req, res) => {
+  const keyAvailable = Boolean(process.env.AI_API_KEY);
+
+  res.json({
+    ok: true,
+    service: 'BugReport AI API',
+    aiProvider:
+      process.env.AI_PROVIDER === 'openai' && keyAvailable
+        ? 'OpenAI'
+        : 'Local rules',
+    aiKeyConfigured: keyAvailable,
+    demoUrl: '/demo'
+  });
+});
+
+// Execute Playwright demo suite.
+app.post('/api/runs/demo', async (_req, res, next) => {
+  try {
+    const baseUrl = `http://127.0.0.1:${PORT}`;
+
+    const result = await runDemoSuite(baseUrl);
+
+    res.status(201).json({
+      ...result,
+      message: 'Test execution completed.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Fetch bug reports.
+app.get('/api/reports', async (req, res) => {
+  const store = await readStore();
+
+  const search = String(req.query.search || '').toLowerCase();
+
+  const reports = store.reports.filter(report => {
+    const searchableText =
+      `${report.id} ${report.title} ${report.testName}`.toLowerCase();
+
+    return !search || searchableText.includes(search);
+  });
+
+  res.json({
+    reports,
+    total: reports.length
+  });
+});
+
+// Approve a report.
+app.post('/api/reports/:id/approve', async (req, res) => {
+  const report = await updateStore(data => {
+    const item = data.reports.find(
+      entry => entry.id === req.params.id
+    );
+
+    if (!item) return null;
+
+    item.status = 'Approved';
+    item.updatedAt = new Date().toISOString();
+
+    return item;
+  });
+
+  if (!report) {
+    return res.status(404).json({
+      message: 'Report not found.'
+    });
+  }
+
+  res.json({ report });
+});
+
+app.listen(PORT, () => {
+  console.log(`BugReport AI API running on port ${PORT}`);
+});
+</script>
+
+<script type="text/plain" id="source-frontend">
+export async function api(path, options = {}) {
+  const response = await fetch(path, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    },
+    ...options
+  });
+
+  const contentType =
+    response.headers.get('content-type') || '';
+
+  const payload = contentType.includes('application/json')
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    throw new Error(
+      payload?.message || `Request failed (${response.status})`
+    );
+  }
+
+  return payload;
+}
+
+export function formatDate(value) {
+  if (!value) return '—';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return '—';
+  }
+
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(date);
+}
+
+export function formatDuration(milliseconds = 0) {
+  const seconds = Math.max(0, milliseconds / 1000);
+
+  if (seconds < 60) {
+    return `${seconds.toFixed(1)}s`;
+  }
+
+  return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`;
+}
+</script>
+
+<script type="text/plain" id="source-test">
+const dashboardTest = {
+  name: 'Dashboard data loads successfully',
+
+  description:
+    'Verify that dashboard summary data is retrieved.',
+
+  expected:
+    'The dashboard API should return HTTP 200.',
+
+  steps: [
+    'Open the demo login page.',
+    'Select Load dashboard data.',
+    'Wait for the API response.',
+    'Verify that the API responds successfully.'
+  ],
+
+  run: async (page) => {
+    await page.goto(`${baseUrl}/demo`);
+
+    const responsePromise = page.waitForResponse(
+      response =>
+        response.url().includes('/api/demo/dashboard')
+    );
+
+    await page.locator('#load-dashboard').click();
+
+    const response = await responsePromise;
+
+    if (response.status() !== 200) {
+      throw new Error(
+        `Dashboard API failed with HTTP ${response.status()}`
+      );
+    }
+  }
+};
+
+// The actual demo application deliberately returns HTTP 500
+// for this endpoint so the failure collection workflow can
+// demonstrate screenshot capture and bug report generation.
+</script>
+
+<script>
+/* ======================================
+   NAVIGATION
+====================================== */
+
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+
+mobileToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ======================================
+   TOAST
+====================================== */
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2600);
+}
+
+/* ======================================
+   CODE WALKTHROUGH
+====================================== */
+
+const codeModules = {
+  runner:{
+    title:'01. Playwright Test Runner',
+    file:'server/services/runner.js',
+    description:'This module launches Chromium, executes browser scenarios, captures failure evidence, passes failed results to the analyzer and saves both runs and reports.',
+    concepts:['Async / Await','Playwright','Error Handling','Screenshots'],
+    source:'source-runner'
+  },
+  analyzer:{
+    title:'02. AI Failure Analyzer',
+    file:'server/services/analyzer.js',
+    description:'The analyzer classifies common failures using local rules. If an OpenAI API key is available, it can also request structured AI analysis. Failed AI requests fall back to local analysis.',
+    concepts:['Classification','AI API','JSON Response','Fallback Logic'],
+    source:'source-analyzer'
+  },
+  store:{
+    title:'03. Data Persistence',
+    file:'server/services/store.js',
+    description:'This file creates the local storage directory, reads reports and runs, writes changes safely using a temporary file, and exposes a reusable updateStore function.',
+    concepts:['Node File System','JSON','Promises','Async Functions'],
+    source:'source-store'
+  },
+  server:{
+    title:'04. Express API',
+    file:'server/index.js',
+    description:'The Express server exposes health, test execution, report retrieval and approval endpoints. The frontend communicates with these endpoints using HTTP.',
+    concepts:['Express.js','REST API','GET / POST','Middleware'],
+    source:'source-server'
+  },
+  frontend:{
+    title:'05. Frontend API Helper',
+    file:'src/lib/api.js',
+    description:'A reusable fetch wrapper sends requests to the backend, reads JSON responses and throws errors when an HTTP request fails.',
+    concepts:['Fetch API','HTTP','Error Handling','Reusable Functions'],
+    source:'source-frontend'
+  },
+  test:{
+    title:'06. Playwright Test Scenario',
+    file:'server/services/runner.js',
+    description:'Each scenario describes a test objective, the expected outcome and a series of Playwright browser operations. The project includes five scenarios in its actual runner.',
+    concepts:['page.goto()','locator()','waitForResponse()','Assertions'],
+    source:'source-test'
+  }
+};
+
+const codeTabs = document.querySelectorAll('.code-tab');
+const codeContent = document.getElementById('codeContent');
+
+function showCode(moduleName) {
+  const item = codeModules[moduleName];
+  if (!item) return;
+
+  codeTabs.forEach(tab => {
+    tab.classList.toggle(
+      'active',
+      tab.dataset.code === moduleName
+    );
+  });
+
+  document.getElementById('codeTitle').textContent = item.title;
+  document.getElementById('codeDescription').textContent = item.description;
+  document.getElementById('codeFileName').textContent = item.file;
+
+  document.getElementById('codeConcepts').innerHTML =
+    item.concepts.map(text => `<span>${text}</span>`).join('');
+
+  const source = document.getElementById(item.source).textContent.trim();
+
+  codeContent.textContent = source;
+  document.getElementById('codeLanguage').textContent = 'JavaScript · ES Modules';
+}
+
+codeTabs.forEach(tab => {
+  tab.addEventListener('click', () => showCode(tab.dataset.code));
+});
+
+document.getElementById('copyCode').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(codeContent.textContent);
+    showToast('Code copied successfully!');
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(codeContent);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    showToast('Select and copy the highlighted code.');
+  }
+});
+
+showCode('runner');
+
+/* ======================================
+   INTERACTIVE DEMO SIMULATION
+====================================== */
+
+const runButton = document.getElementById('runDemoButton');
+const resetButton = document.getElementById('resetDemoButton');
+const terminal = document.getElementById('demoTerminal');
+const statusText = document.getElementById('demoStatus');
+const resultsBox = document.getElementById('demoResults');
+const detailBox = document.getElementById('demoReportDetail');
+
+const testScenarios = [
+  {
+    name:'Login with valid credentials',
+    status:'passed',
+    detail:'User reached the welcome panel.'
+  },
+  {
+    name:'Invalid login validation',
+    status:'passed',
+    detail:'Invalid credentials were rejected correctly.'
+  },
+  {
+    name:'Dashboard data loads successfully',
+    status:'failed',
+    detail:'Dashboard API returned HTTP 500.',
+    report:{
+      title:'Dashboard API returns Internal Server Error',
+      severity:'High',
+      category:'Backend / API',
+      expected:'HTTP 200 with dashboard summary',
+      actual:'HTTP 500 Internal Server Error',
+      cause:'The dashboard API did not complete its request successfully.',
+      steps:[
+        'Open the QA Sandbox.',
+        'Select Load dashboard data.',
+        'Inspect the dashboard API response.'
+      ]
+    }
+  },
+  {
+    name:'Product search returns matching results',
+    status:'passed',
+    detail:'Laptop Pro result was displayed.'
+  },
+  {
+    name:'Password reset request is accepted',
+    status:'failed',
+    detail:'Password reset service returned HTTP 503.',
+    report:{
+      title:'Password reset service is unavailable',
+      severity:'Medium',
+      category:'Service / Integration',
+      expected:'HTTP 200 and reset request accepted',
+      actual:'HTTP 503 Service Unavailable',
+      cause:'The password reset service did not accept the request.',
+      steps:[
+        'Open the QA Sandbox.',
+        'Select Send password reset link.',
+        'Inspect the reset service response.'
+      ]
+    }
+  }
+];
+
+let simulationToken = 0;
+let currentReports = [];
+
+function appendTerminal(text, className='') {
+  const line = document.createElement('div');
+  line.className = className;
+  line.textContent = text;
+  terminal.appendChild(line);
+}
+
+function resetPreview() {
+  simulationToken++;
+  runButton.disabled = false;
+  runButton.textContent = '▶ Run sample tests';
+  statusText.textContent = 'READY';
+  terminal.innerHTML = `
+    <div class="terminal-muted">$ bugreport-ai run demo-suite</div>
+    <div>Ready to execute sample test scenarios.</div>
+    <div class="terminal-muted">Click "Run sample tests" to begin...</div>
+  `;
+  resultsBox.innerHTML = '';
+  resultsBox.classList.remove('show');
+  detailBox.classList.remove('show');
+  currentReports = [];
+}
+
+function showReport(index) {
+  const test = testScenarios[index];
+  if (!test || !test.report) return;
+
+  const report = test.report;
+
+  const content = `
+    <p><strong>Title:</strong> ${report.title}</p>
+    <p><strong>Severity:</strong> ${report.severity}</p>
+    <p><strong>Category:</strong> ${report.category}</p>
+    <p><strong>Expected:</strong> ${report.expected}</p>
+    <p><strong>Actual:</strong> ${report.actual}</p>
+    <p><strong>AI probable cause:</strong> ${report.cause}</p>
+    <p><strong>Steps to reproduce:</strong></p>
+    ${report.steps.map((step,i)=>`<p>${i+1}. ${step}</p>`).join('')}
+  `;
+
+  document.getElementById('demoReportContent').innerHTML = content;
+  detailBox.classList.add('show');
+  detailBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function runSimulation() {
+  resetPreview();
+
+  const token = simulationToken;
+
+  runButton.disabled = true;
+  runButton.textContent = 'Running tests…';
+  statusText.textContent = 'RUNNING';
+
+  terminal.innerHTML = '';
+
+  appendTerminal('$ npx playwright test --project=chromium', 'terminal-orange');
+  appendTerminal('Starting browser and preparing test scenarios...');
+  appendTerminal('Launching Chromium...');
+
+  const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+  await pause(550);
+  if (token !== simulationToken) return;
+
+  appendTerminal('Browser launched successfully.', 'terminal-green');
+
+  let passed = 0;
+  let failed = 0;
+
+  for (let i=0;i<testScenarios.length;i++) {
+    const test = testScenarios[i];
+
+    await pause(500);
+    if (token !== simulationToken) return;
+
+    if (test.status === 'passed') {
+      passed++;
+      appendTerminal(`✓ ${test.name}`, 'terminal-green');
+    } else {
+      failed++;
+      appendTerminal(`✗ ${test.name}`, 'terminal-red');
+      appendTerminal(`  ${test.detail}`, 'terminal-muted');
+    }
+  }
+
+  await pause(400);
+  if (token !== simulationToken) return;
+
+  currentReports = testScenarios
+    .map((test,index)=>({test,index}))
+    .filter(item=>item.test.status === 'failed');
+
+  appendTerminal('');
+  appendTerminal(`Test execution finished: ${passed} passed, ${failed} failed`);
+  appendTerminal('Analysing failed tests...', 'terminal-orange');
+
+  await pause(750);
+  if (token !== simulationToken) return;
+
+  appendTerminal('Evidence collected for failed scenarios.', 'terminal-green');
+  appendTerminal('Generating structured sample bug reports...', 'terminal-orange');
+
+  resultsBox.innerHTML = testScenarios.map((test,index)=>{
+    const isPass = test.status === 'passed';
+
+    return `
+      <div class="demo-result">
+        <div class="result-circle ${isPass?'pass':'fail'}">
+          ${isPass?'✓':'!'}
+        </div>
+        <div>
+          <strong>${test.name}</strong>
+          <small>${test.detail}</small>
+        </div>
+        ${isPass
+          ? '<span style="color:#199b68;font-size:8px;font-weight:800">PASS</span>'
+          : `<button data-report-index="${index}">View report →</button>`}
+      </div>
+    `;
+  }).join('');
+
+  resultsBox.classList.add('show');
+
+  resultsBox.querySelectorAll('[data-report-index]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      showReport(Number(button.dataset.reportIndex));
+    });
+  });
+
+  statusText.textContent = 'COMPLETED';
+  runButton.disabled = false;
+  runButton.textContent = '↻ Run again';
+
+  showToast(`Demo completed: ${passed} passed, ${failed} failed.`);
+}
+
+runButton.addEventListener('click',runSimulation);
+resetButton.addEventListener('click',resetPreview);
+
+document.getElementById('copyReport').addEventListener('click',async()=>{
+  if(!currentReports.length) return;
+
+  const text = currentReports.map(({test})=>{
+    return `
+BUG REPORT
+Title: ${test.report.title}
+Severity: ${test.report.severity}
+Category: ${test.report.category}
+Expected: ${test.report.expected}
+Actual: ${test.report.actual}
+Cause: ${test.report.cause}
+Steps: ${test.report.steps.join(' | ')}
+`;
+  }).join('\n');
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Sample report copied!');
+  } catch {
+    showToast('Clipboard access is unavailable.');
+  }
+});
+
+resetPreview();
+
+/* ======================================
+   FAQ ACCORDION
+====================================== */
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const parent = button.closest('.faq-item');
+    const wasActive = parent.classList.contains('active');
+
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      item.classList.remove('active');
+    });
+
+    if(!wasActive) parent.classList.add('active');
+  });
+});
+
+/* ======================================
+   SCROLL ANIMATIONS
+====================================== */
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.1});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+  observer.observe(element);
+});
+
+/* ======================================
+   BACK TO TOP
+====================================== */
+
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll',()=>{
+  backTop.classList.toggle('visible',window.scrollY > 600);
+});
+
+backTop.addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ======================================
+   YEAR
+====================================== */
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
